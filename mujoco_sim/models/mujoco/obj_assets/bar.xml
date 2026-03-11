@@ -1,0 +1,11 @@
+<mujoco model="bar">
+  <asset>
+    <material name="Feet22" specular="1.0" shininess="0.3" rgba="0.05 0.05 0.05 1"/>
+    <mesh name="bar" file="./mesh/bar/bar.obj" scale="0.075 0.075 0.075" />
+  </asset>
+  <worldbody>
+    <body name="bar0" pos="6 -6.75 0.6" euler="1.57 0 0">
+      <geom pos="0 0 0" euler="0 -0.07 0" mesh="bar" material="Feet22" class="visual"/>
+    </body>
+  </worldbody>
+</mujoco>

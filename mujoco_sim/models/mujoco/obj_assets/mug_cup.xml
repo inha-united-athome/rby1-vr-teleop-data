@@ -1,0 +1,78 @@
+<mujoco model="mug_cup">
+  <asset>
+    <texture type="2d" name="mug_cup" file="./mesh/mug_cup/mug_cup.png"/>
+    <material name="mug_cup_mat" texture="mug_cup" specular="0.5" shininess="0.5"/>
+    <mesh file="./mesh/mug_cup/mug_cup.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_0.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_1.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_2.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_3.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_4.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_5.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_6.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_7.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_8.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_9.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_10.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_11.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_12.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_13.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_14.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_15.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_16.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_17.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_18.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_19.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_20.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_21.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_22.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_23.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_24.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_25.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_26.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_27.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_28.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_29.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_30.obj" scale="1 1 1.2"/>
+    <mesh file="./mesh/mug_cup/mug_cup_collision_31.obj" scale="1 1 1.2"/>
+  </asset>
+  <worldbody>
+    <body name="mug_cup" pos="-1 -9 1.3">
+      <joint name="mug_cup:joint" type="free" damping="0" armature="0"/>
+      <inertial mass="0.35" pos="0 0 0" diaginertia="0.0003 0.0003 0.0002"/>
+      <geom material="mug_cup_mat" mesh="mug_cup" class="visual" rgba="1 1 1 0.4"/>
+      <geom mesh="mug_cup_collision_0" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_1" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_2" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_3" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_4" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_5" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_6" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_7" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_8" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_9" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_10" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_11" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_12" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_13" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_14" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_15" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_16" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_17" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_18" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_19" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_20" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_21" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_22" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_23" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_24" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_25" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_26" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_27" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_28" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_29" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_30" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="mug_cup_collision_31" class="collision" friction="0.7 0.01 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

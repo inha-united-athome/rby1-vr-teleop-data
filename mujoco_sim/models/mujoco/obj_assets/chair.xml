@@ -1,0 +1,38 @@
+<mujoco model="dinning_chair">
+  <asset>
+    <material name="dinning_chair" specular="0" shininess="0" rgba="0.65 0.55 0.45 1" reflectance="0" emission="1"/>
+    <mesh file="./mesh/chair/chair2_prop_dining_chair_a_prop_dining_chair_a.obj" scale="0.75 0.75 0.75" />
+  </asset>
+  <worldbody>
+    <!--<body name="chair0" pos="-5 1 0.375" euler="0 0 -1.57">
+      <joint name="chair_joint0" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>
+    <body name="chair1" pos="-6 2.5 0.375" euler="0 0 0">
+      <joint name="chair_joint1" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>
+    <body name="chair2" pos="-8 2.5 0.375" euler="0 0 0">
+      <joint name="chair_joint2" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>-->
+    <body name="chair3" pos="4 3.5 0.375" euler="0 0 3.14">
+      <joint name="chair_joint3" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>
+    <body name="chair4" pos="5 5 0.375" euler="0 0 -1.57">
+      <joint name="chair_joint4" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>
+    <body name="chair5" pos="5 7 0.375" euler="0 0 -1.57">
+      <joint name="chair_joint5" type="free" damping="0" armature="0"/>
+      <geom material="dinning_chair" mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="visual"/>
+      <geom mesh="chair2_prop_dining_chair_a_prop_dining_chair_a" class="collision"/>
+    </body>
+  </worldbody>
+</mujoco>

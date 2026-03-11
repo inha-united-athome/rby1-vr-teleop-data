@@ -1,0 +1,24 @@
+<mujoco model="dinning_table">
+  <asset>
+    <texture type="2d" name="wood_base" file="./mesh/light_wood.png" />
+    <material name="dinning_table" texture="wood_base" specular="1.0" shininess="0.0"/>
+    <mesh file="./mesh/table/table2_TableBase.obj" scale="0.75 0.75 0.75" />
+    <mesh file="./mesh/table/table2_TableTop.obj" scale="0.75 0.75 0.75" />
+  </asset>
+  <worldbody>
+    <body name="table0" pos="-1 -8 0.18" euler="0 0 0">
+      <joint name="table_joint0" type="free" damping="0" armature="0"/>
+      <inertial mass="25" pos="0 0 0.4" diaginertia="5 3 4"/>
+      <geom material="dinning_table" pos="0 0 -0.2" mesh="table2_TableBase" class="visual"/>
+      <geom material="dinning_table" pos="0 0 -0.2" mesh="table2_TableTop" class="visual"/>
+      <geom name="table0" size="0.5 1.3 0.575" pos="0 0 0.395" euler="0 0 0" type="box" class="collision" friction="0.5 0.005 0.001"/>
+    </body>
+    <body name="table1" pos="4 6 0.18" euler="0 0 0">
+      <joint name="table_joint1" type="free" damping="0" armature="0"/>
+      <inertial mass="25" pos="0 0 0.4" diaginertia="5 3 4"/>
+      <geom material="dinning_table" pos="0 0 -0.2" mesh="table2_TableBase" class="visual"/>
+      <geom material="dinning_table" pos="0 0 -0.2" mesh="table2_TableTop" class="visual"/>
+      <geom name="table1" size="0.5 1.3 0.575" pos="0 0 0.395" type="box" class="collision" friction="0.5 0.005 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

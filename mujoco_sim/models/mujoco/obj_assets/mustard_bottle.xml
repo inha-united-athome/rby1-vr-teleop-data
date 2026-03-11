@@ -1,0 +1,15 @@
+<mujoco model="mustard_bottle">
+  <asset>
+    <texture type="2d" name="mustard_bottle" file="./mesh/ycb/06_mustard_bottle.png"/>
+    <material name="mustard_0" texture="mustard_bottle" specular="1.0" shininess="0.3" />
+    <mesh file="./mesh/ycb/06_mustard_bottle.obj" scale="0.6 0.6 0.6"/>
+  </asset>
+  <worldbody>
+    <body name="mustard_0" pos="0.85 8.0 0.85" euler="0 0 0">
+      <joint name="mustard_joint0" type="free" damping="0" armature="0"/>
+      <inertial mass="0.603" pos="0 0 0" diaginertia="0.0005 0.0005 0.0002"/>
+      <geom material="mustard_0" mesh="06_mustard_bottle" class="visual"/>
+      <geom mesh="06_mustard_bottle" class="collision" friction="0.6 0.01 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

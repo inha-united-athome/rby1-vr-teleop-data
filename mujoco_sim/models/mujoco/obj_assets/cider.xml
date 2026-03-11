@@ -1,0 +1,18 @@
+<mujoco model="cider">
+  <asset>
+    <texture type="2d" name="cider" file="./mesh/cider/cider.png"/>
+    <material name="cider_mat" texture="cider" specular="0.5" shininess="0.5"/>
+    <mesh file="./mesh/cider/cider.obj" scale="0.001 0.001 0.001"/>
+    <mesh file="./mesh/cider/cider_collision_0.obj" scale="0.001 0.001 0.001"/>
+    <mesh file="./mesh/cider/cider_collision_1.obj" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="cider" pos="-1 -7 1.5" quat="0.14 -0.96 0.096 -0.22">
+      <freejoint/>
+      <inertial mass="0.35" pos="0 0 0" diaginertia="0.0002 0.0002 0.0001"/>
+      <geom material="cider_mat" mesh="cider" class="visual"/>
+      <geom mesh="cider_collision_0" class="collision" friction="0.4 0.005 0.002"/>
+      <geom mesh="cider_collision_1" class="collision" friction="0.4 0.005 0.002"/>
+    </body>
+  </worldbody>
+</mujoco>

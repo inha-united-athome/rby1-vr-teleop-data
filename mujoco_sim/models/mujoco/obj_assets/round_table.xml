@@ -1,0 +1,26 @@
+<mujoco model="round_table">
+  <asset>
+    <material name="red" specular="1.0" shininess="0.3" rgba="0.45 0.05 0.05 1"/>
+    <mesh name="round_table" file="./mesh/round_table/round_table.obj" scale="0.03 0.03 0.03" />
+  </asset>
+  <worldbody>
+    <body name="round_table0" pos="2 -1 1" euler="1.57 0 0">
+      <joint name="round_table_joint0" type="free" damping="0" armature="0"/>
+      <inertial mass="8" pos="0 0 0" diaginertia="0.5 0.5 0.3"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" material="red" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" class="collision" friction="0.5 0.005 0.001"/>
+    </body>
+    <body name="round_table1" pos="2 -7 1" euler="1.57 0 0">
+      <joint name="round_table_joint1" type="free" damping="0" armature="0"/>
+      <inertial mass="8" pos="0 0 0" diaginertia="0.5 0.5 0.3"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" material="red" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" class="collision" friction="0.5 0.005 0.001"/>
+    </body>
+    <body name="round_table2" pos="2 -9 1" euler="1.57 0 0">
+      <joint name="round_table_joint2" type="free" damping="0" armature="0"/>
+      <inertial mass="8" pos="0 0 0" diaginertia="0.5 0.5 0.3"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" material="red" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="round_table" class="collision" friction="0.5 0.005 0.001"/>
+    </body>
+  </worldbody>
+</mujoco>

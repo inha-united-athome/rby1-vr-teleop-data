@@ -1,0 +1,55 @@
+<mujoco model="sofa">
+  <asset>
+    <material name="Feet" specular="1.0" shininess="0.3" rgba="0.35 0.35 0.05 1"/>
+    <mesh name="sofa" file="./mesh/sofa/sofa2.obj" scale="0.15 0.15 0.15" />
+    <!--
+    <material name="Feet" texture="sofa0" specular="1.0" shininess="0.3" rgba="0.05 0.05 0.05 1"/>
+    <mesh name="Backrest03" file="./mesh/sofa/Backrest03.obj" scale="1 1 1" />
+    <mesh name="Backrest02" file="./mesh/sofa/Backrest02.obj" scale="1 1 1" />
+    <mesh name="Backrest01" file="./mesh/sofa/Backrest01.obj" scale="1 1 1" />
+    <mesh name="Arm01" file="./mesh/sofa/Arm01.obj" scale="1 1 1" />
+    <mesh name="Arm02" file="./mesh/sofa/Arm02.obj" scale="1 1 1" />
+    <mesh name="Seat" file="./mesh/sofa/Seat.obj" scale="1 1 1" />
+    <mesh name="SeatCushion01_Border" file="./mesh/sofa/SeatCushion01_Border.obj" scale="1 1 1" />
+    <mesh name="Seat_Cushion01" file="./mesh/sofa/Seat_Cushion01.obj" scale="1 1 1" />
+    <mesh name="SeatCushion03_Border" file="./mesh/sofa/SeatCushion03_Border.obj" scale="1 1 1" />
+    <mesh name="Seat_Cushion03" file="./mesh/sofa/Seat_Cushion03.obj" scale="1 1 1" />
+    <mesh name="SeatCushion02_Border" file="./mesh/sofa/SeatCushion02_Border.obj" scale="1 1 1" />
+    <mesh name="Seat_Cushion02" file="./mesh/sofa/Seat_Cushion02.obj" scale="1 1 1" />-->
+  </asset>
+  <worldbody>
+    <body name="sofa0" pos="-7.7 2.1 0.5" euler="1.57 -3.14 0">
+      <joint name="sofa_joint0" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="sofa" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="sofa" mass="50" friction="1 1 1" class="collision"/>
+      <inertial pos="2 -2 0" mass="87.19" diaginertia="50 50 50"/>
+    </body>
+    <!--<body name="sofa0" pos="9 -6 0.5" euler="0 0 -1.57">
+      <joint name="sofa_joint0" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest03" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest02" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest01" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Arm01" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Arm02" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion01_Border" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion01" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion03_Border" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion03" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion02_Border" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion02" material="Feet" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest03" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest02" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Backrest01" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Arm01" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Arm02" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion01_Border" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion01" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion03_Border" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion03" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="SeatCushion02_Border" class="collision"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="Seat_Cushion02" class="collision"/>
+    </body>-->
+  </worldbody>
+</mujoco>

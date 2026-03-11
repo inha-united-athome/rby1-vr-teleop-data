@@ -1,0 +1,20 @@
+<mujoco model="pouf">
+  <asset>
+    <texture type="2d" name="pouf0" file="./mesh/11.png"/>
+    <material name="ddt" texture="pouf0" specular="1.0" shininess="0.3" rgba="0.25 0.25 0.45 1" />
+    <material name="ddtt" texture="pouf0" specular="1.0" shininess="0.3" rgba="0.25 0.25 0.65 1" />
+    <mesh name="pouf" file="./mesh/pouf/pouf.obj" scale="1.25 1.25 1.25" />
+  </asset>
+  <worldbody>
+    <body name="pouf0" pos="-9 4.7 1" euler="1.57 0 0">
+      <joint name="pouf_joint0" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="pouf" material="ddt" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="pouf" class="collision"/>
+    </body>
+    <body name="pouf1" pos="-9 5.5 1" euler="1.57 0 0">
+      <joint name="pouf_joint1" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="pouf" material="ddtt" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="pouf" class="collision"/>
+    </body>
+  </worldbody>
+</mujoco>

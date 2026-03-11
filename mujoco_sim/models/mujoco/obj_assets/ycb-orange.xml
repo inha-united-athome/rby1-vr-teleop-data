@@ -1,0 +1,16 @@
+<mujoco model="ycb-orange">
+  <asset>
+    <texture type="2d" name="ycb-orange" file="./mesh/ycb/ycb-orange.png"/>
+    <material name="ycb-orange_mat" texture="ycb-orange" specular="0.5" shininess="0.5"/>
+    <mesh file="./mesh/ycb/ycb-orange.obj"/>
+    <mesh file="./mesh/ycb/ycb-orange_collision_0.obj"/>
+  </asset>
+  <worldbody>
+    <body name="ycb-orange" pos="4.4 5 1.5">
+      <freejoint/>
+      <inertial mass="0.248" pos="0 -0.018 0.035" diaginertia="0.00018 0.00018 0.00018"/>
+      <geom material="ycb-orange_mat" mesh="ycb-orange" class="visual"/>
+      <geom mesh="ycb-orange_collision_0" class="collision" friction="1 0.01 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

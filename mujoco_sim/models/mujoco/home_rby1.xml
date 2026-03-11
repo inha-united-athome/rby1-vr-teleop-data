@@ -1,0 +1,110 @@
+<mujoco model="rby1_scene">
+  <statistic center="0.0 0 0.0" extent="5"/>
+
+  <!-- RB-Y1 -->
+  <include file="model_act.xml" />
+  
+  <!-- Table -->
+  <include file="./obj_assets/base_table_metal.xml" />
+  <include file="./obj_assets/table.xml" />
+  <include file="./obj_assets/round_table.xml" />
+
+  <!-- Chair -->
+  <include file="./obj_assets/chair.xml" />
+
+  <!-- Dishes -->
+  <include file="./obj_assets/dishes.xml" />
+
+  <!-- Bar Chair -->
+  <include file="./obj_assets/bar_chair.xml" />
+
+  <!-- Bar -->
+  <include file="./obj_assets/bar.xml" />
+
+  <!-- Pouf -->
+  <include file="./obj_assets/pouf.xml" />
+
+  <!-- Sofa -->
+  <include file="./obj_assets/sofa.xml" />
+
+  <!-- Shelf -->
+  <!-- <include file="./obj_assets/shelf.xml" /> -->
+  <!-- <include file="./obj_assets/long_shelf.xml" /> -->
+
+  <!-- Cracker_Box -->
+  <include file="./obj_assets/cracker_box.xml" />
+
+  <!-- Mustard -->
+  <include file="./obj_assets/mustard_bottle.xml" />
+
+  <!-- Soup Can -->
+  <include file="./obj_assets/soup_can.xml" />
+  
+  <!-- Object -->
+  <include file="./obj_assets/mug_cup.xml" />
+  <include file="./obj_assets/plastic_cup.xml" />
+
+  <!-- Snack -->
+  <include file="./obj_assets/pringles.xml" />
+  <include file="./obj_assets/coke.xml" />
+  <include file="./obj_assets/cider.xml" />
+
+  <!-- ycb -->
+  <include file="./obj_assets/ycb-apple.xml" />
+  <include file="./obj_assets/ycb-orange.xml" />
+  <include file="./obj_assets/ycb-banana.xml" />
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-90"/>
+    <!-- Top View CAM to Default -->
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <!-- Light -->
+    <light pos="0 0 5" dir="0 0 -1" directional="true"/>
+    <!-- Edge Wall -->
+    <body pos="0 0 0">
+        <geom pos="5 10 1" size="5 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="-6.5 10 1" size="3.5 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="0 -10 1" size="10 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="10 0 1" quat="-0.707107 0 0 -0.707107" size="10 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="-10 -6.5 1" quat="-0.707107 0 0 -0.707107" size="3.5 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="-10 5 1" quat="-0.707107 0 0 -0.707107" size="5 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <!-- Inner Wall -->
+    <body pos="0 0 0">
+        <geom pos="-7 0 1" size="3 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="2 0 1" size="2 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="0 0 1" quat="-0.707107 0 0 -0.707107" size="2 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="0 8 1" quat="-0.707107 0 0 -0.707107" size="2 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+    <body pos="0 0 0">
+        <geom pos="0 -8 1" quat="-0.707107 0 0 -0.707107" size="2 0.1 1" type="box" rgba="0.8 0.8 0.8 1"/>
+    </body>
+  </worldbody>
+</mujoco>

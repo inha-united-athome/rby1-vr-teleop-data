@@ -1,0 +1,63 @@
+<mujoco model="rby1">
+    <size memory="256M" />
+    <option timestep="0.002" solver="Newton" iterations="50" tolerance="1e-8" cone="elliptic" noslip_iterations="5" />
+
+    <default>
+        <motor ctrllimited="true" ctrlrange="-100 100" />
+        <velocity ctrllimited="true" />
+        <position ctrllimited="true" kp="4000" kv="400" />
+
+        <default class="visual">
+            <geom group="2" type="mesh" contype="0" conaffinity="0" />
+        </default>
+        <default class="collision">
+            <geom group="3" type="mesh" />
+        </default>
+        <default class="in-model-collision">
+            <geom group="2" contype="0" conaffinity="0" rgba="0.3 0 0 0.0" />
+        </default>
+    </default>
+
+    <!-- VERSION 1.1 -->
+    <!-- <include file="./rby1_v1.1.xml" /> -->
+
+    <!-- VERSION 1.1 With Sensors -->
+    <include file="./rby1_v1.1_sensors.xml" />
+
+    <actuator>
+        <velocity name="left_wheel_act" joint="left_wheel" ctrlrange="-20 20" kv="50" />
+        <velocity name="right_wheel_act" joint="right_wheel" ctrlrange="-20 20" kv="50" />
+
+        <position name="link1_act" joint="torso_0" ctrlrange="-0.349066 0.349066" kp="8000" kv="800" />
+        <position name="link2_act" joint="torso_1" ctrlrange="-1.0472 1.52173" kp="8000" kv="800" />
+        <position name="link3_act" joint="torso_2" ctrlrange="-2.47837 1.5708" kp="8000" kv="800" />
+        <position name="link4_act" joint="torso_3" ctrlrange="-0.785398 1.5708" kp="8000" kv="800" />
+        <position name="link5_act" joint="torso_4" ctrlrange="-0.523599 0.523599" kp="8000" kv="800" />
+        <position name="link6_act" joint="torso_5" ctrlrange="-1.5708 1.5708" kp="8000" kv="800" />
+
+        <!-- 양팔: 실제 로봇 impedance 모드 매칭 (stiffness=50, damping_ratio=1.0, torque_limit=30) -->
+        <!-- motor 타입 — sim_launch.py에서 중력보상+임피던스 토크를 직접 계산하여 ctrl에 설정 -->
+        <!-- τ = qfrc_bias + kp*(target-q) - kv*qdot, clamp ±30 -->
+        <motor name="right_arm_1_act" joint="right_arm_0" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_2_act" joint="right_arm_1" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_3_act" joint="right_arm_2" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_4_act" joint="right_arm_3" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_5_act" joint="right_arm_4" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_6_act" joint="right_arm_5" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="right_arm_7_act" joint="right_arm_6" ctrllimited="true" ctrlrange="-30 30" />
+
+        <motor name="left_arm_1_act" joint="left_arm_0" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_2_act" joint="left_arm_1" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_3_act" joint="left_arm_2" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_4_act" joint="left_arm_3" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_5_act" joint="left_arm_4" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_6_act" joint="left_arm_5" ctrllimited="true" ctrlrange="-30 30" />
+        <motor name="left_arm_7_act" joint="left_arm_6" ctrllimited="true" ctrlrange="-30 30" />
+
+        <position name="head_0_act" joint="head_0" ctrlrange="-0.523 0.523" />
+        <position name="head_1_act" joint="head_1" ctrlrange="-0.35 1.57" />
+
+        <motor name="right_finger_act" joint="gripper_finger_r2" />
+        <motor name="left_finger_act" joint="gripper_finger_l1" />
+    </actuator>
+</mujoco>

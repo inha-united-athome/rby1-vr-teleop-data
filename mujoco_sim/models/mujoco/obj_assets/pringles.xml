@@ -1,0 +1,24 @@
+<mujoco model="pringles">
+  <asset>
+    <texture type="2d" name="pringles" file="./mesh/pringles/pringles.png"/>
+    <material name="pringles_mat" texture="pringles" specular="0.0" shininess="0.5"/>
+    <mesh file="./mesh/pringles/pringles.obj" scale="0.001 0.0007 0.0015" />
+    <mesh file="./mesh/pringles/pringles_collision_0.obj" scale="0.001 0.0007 0.001" />
+    <mesh file="./mesh/pringles/pringles_collision_1.obj" scale="0.001 0.0007 0.001" />
+    <mesh file="./mesh/pringles/pringles_collision_2.obj" scale="0.001 0.0007 0.001" />
+    <mesh file="./mesh/pringles/pringles_collision_3.obj" scale="0.001 0.0007 0.001" />
+    <mesh file="./mesh/pringles/pringles_collision_4.obj" scale="0.001 0.0007 0.001" />
+  </asset>
+  <worldbody>
+    <body name="pringles" pos="0.85 7.6 0.85" euler="1.57 -0.875 0">
+      <joint name="pringles:joint" type="free" damping="0" armature="0"/>
+      <inertial mass="0.20" pos="0 0 0" diaginertia="0.0002 0.0002 0.0001"/>
+      <geom material="pringles_mat" mesh="pringles" class="visual"/>
+      <geom mesh="pringles_collision_0" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="pringles_collision_1" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="pringles_collision_2" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="pringles_collision_3" class="collision" friction="0.7 0.01 0.005"/>
+      <geom mesh="pringles_collision_4" class="collision" friction="0.7 0.01 0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

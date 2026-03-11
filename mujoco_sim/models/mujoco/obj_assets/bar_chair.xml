@@ -1,0 +1,64 @@
+<mujoco model="bar_chair">
+  <asset>
+    <material name="Feet12" specular="1.0" shininess="0.3" rgba="0.45 0.05 0.05 1"/>
+    <material name="black" specular="1.0" shininess="0.3" rgba="0.05 0.05 0.05 1"/>
+    <mesh name="bar_chair" file="./mesh/bar_chair/bar_chair.obj" scale="0.01 0.01 0.01" />
+  </asset>
+  <worldbody>
+    <body name="bar_chair0" pos="4.5 -9 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint0" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="Feet12" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair1" pos="4.5 -7 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint1" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="Feet12" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair2" pos="4.5 -5 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint2" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="Feet12" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair3" pos="6.5 -3 1" euler="-1.57 -3.14 3.14">
+      <joint name="bar_chair_joint3" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="Feet12" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair4" pos="7.5 -3 1" euler="-1.57 -3.14 3.14">
+      <joint name="bar_chair_joint4" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="Feet12" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair5" pos="1 -1 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint5" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair6" pos="1 -7 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint6" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair7" pos="1 -9 1" euler="0 1.57 1.57">
+      <joint name="bar_chair_joint7" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair8" pos="3 -1 1" euler="0 -1.57 -1.57">
+      <joint name="bar_chair_joint8" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair9" pos="3 -7 1" euler="0 -1.57 -1.57">
+      <joint name="bar_chair_joint9" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+    <body name="bar_chair10" pos="3 -9 1" euler="0 -1.57 -1.57">
+      <joint name="bar_chair_joint10" type="free" damping="0" armature="0"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" material="black" class="visual"/>
+      <geom pos="0 0 0" euler="0 0 0" mesh="bar_chair" class="collision"/>
+    </body>
+  </worldbody>
+</mujoco>
