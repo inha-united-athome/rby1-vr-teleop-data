@@ -494,8 +494,12 @@ class SimRecorder:
         with self._lock:
             jc = self._joint_command.copy()
         action = [jc.get(n, 0.0) for n in ARM_JOINT_NAMES]
-        action.append(jc.get("right_gripper", 0.0))
-        action.append(jc.get("left_gripper", 0.0))
+        # Convert gripper torque commands to [0,1] normalized (0=open, 1=close)
+        # Sim teleop: R = 50 - 150*close, L = -50 + 150*close
+        r_torque = jc.get("right_gripper", 0.0)
+        l_torque = jc.get("left_gripper", 0.0)
+        action.append(max(0.0, min(1.0, (50.0 - r_torque) / 150.0)))
+        action.append(max(0.0, min(1.0, (l_torque + 50.0) / 150.0)))
         return np.array(action, dtype=np.float32)
 
     def _get_eef(self):
