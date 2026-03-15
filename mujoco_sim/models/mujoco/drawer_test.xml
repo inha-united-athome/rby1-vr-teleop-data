@@ -1,0 +1,126 @@
+<mujoco model="rby1 drawer test">
+  <statistic center="0.3 0 0.4" extent="1"/>
+
+  <include file="model_act.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <texture type="2d" name="metal_base" file="./obj_assets/mesh/metal.png"/>
+    <material name="metal_mat" texture="metal_base" specular="0.5" shininess="0.5" rgba="0.7 0.7 0.7 1"/>
+
+    <!-- Wooden cabinet textures & meshes -->
+    <texture file="mesh/libero/wooden_cabinet/dark_fine_wood.png" name="tex-wooden_cabinet" type="2d"/>
+    <material name="wooden_cabinet_top" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_top/visual/wooden_cabinet_top_vis.msh"
+          name="wooden_cabinet_top_vis" scale="0.05 0.05 0.05"/>
+
+    <texture file="mesh/libero/wooden_cabinet/dark_fine_wood.png" name="tex-wooden_cabinet_base" type="2d"/>
+    <material name="wooden_cabinet_base" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet_base"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh"
+          name="wooden_cabinet_base_vis" scale="0.05 0.05 0.05"/>
+
+    <texture file="mesh/libero/wooden_cabinet/metal.png" name="tex-wooden_cabinet_handle" type="2d"/>
+    <material name="wooden_cabinet_top_handle" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet_handle"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_top_handle/visual/wooden_cabinet_top_handle_vis.msh"
+          name="wooden_cabinet_top_handle_vis" scale="0.05 0.05 0.05"/>
+
+    <material name="wooden_cabinet_middle" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_middle/visual/wooden_cabinet_middle_vis.msh"
+          name="wooden_cabinet_middle_vis" scale="0.05 0.05 0.05"/>
+    <material name="wooden_cabinet_middle_handle" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet_handle"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_middle_handle/visual/wooden_cabinet_middle_handle_vis.msh"
+          name="wooden_cabinet_middle_handle_vis" scale="0.05 0.05 0.05"/>
+
+    <material name="wooden_cabinet_bottom" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_bottom/visual/wooden_cabinet_bottom_vis.msh"
+          name="wooden_cabinet_bottom_vis" scale="0.05 0.05 0.05"/>
+    <material name="wooden_cabinet_bottom_handle" reflectance="0.5" texrepeat="1 1" texture="tex-wooden_cabinet_handle"/>
+    <mesh file="mesh/libero/wooden_cabinet/wooden_cabinet_bottom_handle/visual/wooden_cabinet_bottom_handle_vis.msh"
+          name="wooden_cabinet_bottom_handle_vis" scale="0.05 0.05 0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <camera name="overview_cam" pos="-0.8 -1.0 1.4" xyaxes="0.85 -0.53 0 0.2 0.32 0.93" fovy="60"/>
+    <!-- Floor is provided by robot model (rby1_v1.1_sensors.xml) -->
+
+    <!-- Table in front of robot: surface at z=0.75m -->
+    <body name="base_table" pos="0.65 0 0">
+      <geom name="base_table" size="0.30 0.45 0.375" pos="0 0 0.375" type="box" material="metal_mat"/>
+      <inertial pos="0 0 0" mass="50" diaginertia="1 1 1"/>
+    </body>
+
+    <!-- Wooden cabinet on table (left side), drawers face robot (-X) -->
+    <!-- Cabinet sits directly on table surface (z=0.75) -->
+    <!-- Rotate 90° around Z: handles face -X (toward robot) -->
+    <!-- Moved to left edge of table (Y=0.30) -->
+    <body name="cabinet_root" pos="0.65 0.30 0.75" euler="0 0 -1.5708">
+      <body name="cabinet_base" pos="0 0 0">
+        <geom type="mesh" mesh="wooden_cabinet_base_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_base"/>
+        <!-- Collision boxes for cabinet base -->
+        <geom type="box" pos="0.004 0.110 0.114" quat="0.500 -0.501 -0.500 0.499" size="0.002 0.105 0.111" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="0.004 0.016 0.007" quat="0.708 0.001 0.706 -0.001" size="0.002 0.090 0.123" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="-0.112 0.016 0.114" size="0.005 0.095 0.106" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="0.119 0.016 0.114" size="0.005 0.095 0.106" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="0.002 0.109 0.114" quat="0.500 0.500 -0.500 -0.500" size="0.002 0.106 0.119" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="0.004 0.019 0.149" quat="0.708 0.001 0.706 -0.001" size="0.001 0.089 0.112" rgba="0.8 0.8 0.8 0.0"/>
+        <geom type="box" pos="0.004 0.016 0.222" quat="0.707 0 0.707 0" size="0.001 0.094 0.127" rgba="0.8 0.8 0.8 0.0"/>
+        <inertial pos="0 0 0" mass="10" diaginertia="1 1 1"/>
+
+        <!-- Top drawer -->
+        <body name="cabinet_top" pos="0 0 0">
+          <inertial pos="0 0 0" mass="1" diaginertia="0.01 0.01 0.01"/>
+          <joint name="top_level" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="5"/>
+          <geom type="mesh" mesh="wooden_cabinet_top_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_top"/>
+          <geom type="box" pos="0.003 -0.075 0.183" quat="0.500 0.500 -0.500 -0.500" size="0.003 0.034 0.109" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 -0.068 0.184" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.091 0.184" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.010 0.155" quat="0.707 0 0.707 0" size="0.004 0.081 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <!-- Handle -->
+          <geom type="mesh" mesh="wooden_cabinet_top_handle_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_top_handle"/>
+          <geom type="box" pos="-0.003 -0.102 0.184" quat="0.500 0.500 -0.500 -0.500" size="0.008 0.008 0.044" rgba="0.8 0.8 0.8 0.0"/>
+          <site name="top_handle" type="sphere" pos="0 -0.10 0.184" size="0.01" rgba="1 0 0 0.5"/>
+        </body>
+
+        <!-- Middle drawer -->
+        <body name="cabinet_middle" pos="0 0 0">
+          <inertial pos="0 0 0" mass="1" diaginertia="0.01 0.01 0.01"/>
+          <joint name="middle_level" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="5"/>
+          <geom type="mesh" mesh="wooden_cabinet_middle_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_middle"/>
+          <geom type="box" pos="0.003 -0.075 0.113" quat="0.500 0.500 -0.500 -0.500" size="0.003 0.034 0.109" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 -0.068 0.114" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.091 0.114" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.010 0.085" quat="0.707 0 0.707 0" size="0.004 0.081 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <!-- Handle -->
+          <geom type="mesh" mesh="wooden_cabinet_middle_handle_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_middle_handle"/>
+          <geom type="box" pos="-0.003 -0.102 0.110" quat="0.500 0.500 -0.500 -0.500" size="0.008 0.008 0.044" rgba="0.8 0.8 0.8 0.0"/>
+          <site name="middle_handle" type="sphere" pos="0 -0.10 0.110" size="0.01" rgba="0 1 0 0.5"/>
+        </body>
+
+        <!-- Bottom drawer -->
+        <body name="cabinet_bottom" pos="0 0 0">
+          <inertial pos="0 0 0" mass="1" diaginertia="0.01 0.01 0.01"/>
+          <joint name="bottom_level" type="slide" pos="0 0 0" axis="0 1 0" limited="true" range="-0.16 0.01" damping="5"/>
+          <geom type="mesh" mesh="wooden_cabinet_bottom_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_bottom"/>
+          <geom type="box" pos="0.003 -0.075 0.043" quat="0.500 0.500 -0.500 -0.500" size="0.003 0.034 0.109" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 -0.068 0.044" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.091 0.044" quat="0.500 0.500 0.500 0.500" size="0.004 0.032 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <geom type="box" pos="0.003 0.010 0.015" quat="0.707 0 0.707 0" size="0.004 0.081 0.107" rgba="0.8 0.8 0.8 0.0"/>
+          <!-- Handle -->
+          <geom type="mesh" mesh="wooden_cabinet_bottom_handle_vis" conaffinity="0" contype="0" group="1" material="wooden_cabinet_bottom_handle"/>
+          <geom type="box" pos="-0.003 -0.102 0.040" quat="0.500 0.500 -0.500 -0.500" size="0.008 0.008 0.044" rgba="0.8 0.8 0.8 0.0"/>
+          <site name="bottom_handle" type="sphere" pos="0 -0.10 0.040" size="0.01" rgba="0 0 1 0.5"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
