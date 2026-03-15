@@ -2,6 +2,12 @@
 
 RBY1 로봇의 VR 텔레오퍼레이션 + MuJoCo 시뮬레이션 + LeRobot 형식 데이터 수집 통합 패키지.
 
+### Real Robot Data Collection (Open the Door)
+![Real Robot Data Collection](assets/images/real_data_collection.png)
+
+### MuJoCo Sim Data Collection (Drawer Pull)
+![Sim Data Collection](assets/images/sim_data_collection.png)
+
 ## Branches
 
 | Branch | 설명 |
