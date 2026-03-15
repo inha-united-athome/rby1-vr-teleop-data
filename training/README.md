@@ -2,6 +2,9 @@
 
 openpi 프레임워크 기반 Pi05 모델의 RBY1 LoRA fine-tuning 설정 및 스크립트.
 
+### Training Loss (20K steps, merged dataset)
+![Training Loss Curve](../assets/images/training_loss_curve.png)
+
 ## 구조
 
 ```
