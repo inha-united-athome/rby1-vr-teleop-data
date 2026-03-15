@@ -540,11 +540,19 @@ def _get_state_from_mujoco(data, qpos_indices):
 
 
 def _get_action_from_mujoco(data, ctrl_indices):
-    """MuJoCo data.ctrl에서 액션 벡터 추출 (16-dim)."""
-    return np.array(
+    """MuJoCo data.ctrl에서 액션 벡터 추출 (16-dim).
+    그리퍼(인덱스 7, 15)는 토크→[0,1] 정규화 변환.
+    R: close = (50 - torque) / 150,  L: close = (torque + 50) / 150
+    """
+    raw = np.array(
         [float(data.ctrl[idx]) if idx is not None else 0.0
          for idx in ctrl_indices],
         dtype=np.float32)
+    # Right gripper (index 7)
+    raw[7] = max(0.0, min(1.0, (50.0 - raw[7]) / 150.0))
+    # Left gripper (index 15)
+    raw[15] = max(0.0, min(1.0, (raw[15] + 50.0) / 150.0))
+    return raw
 
 
 def _get_eef_from_mujoco(data, ee_r_id, ee_l_id):
