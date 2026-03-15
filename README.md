@@ -1,98 +1,102 @@
-# RBY1 VR Teleoperation & Data Collection
+# RBY1 Inference — MuJoCo Simulation
 
-RBY1 로봇의 VR 텔레오퍼레이션 + MuJoCo 시뮬레이션 + LeRobot 형식 데이터 수집 통합 패키지.
+학습된 Pi05 LoRA 모델을 MuJoCo 시뮬레이션 환경에서 추론 테스트.
 
-### Real Robot Data Collection (Open the Door)
-![Real Robot Data Collection](assets/images/real_data_collection.png)
+### Drawer Pull — Success Episode (stride=3, 20K checkpoint)
+![Inference Success](assets/images/inference_drawer_success.png)
 
-### MuJoCo Sim Data Collection (Drawer Pull)
-![Sim Data Collection](assets/images/sim_data_collection.png)
+> 📌 데이터 수집은 [`main`](../../tree/main) 브랜치, 학습 설정은 [`feature/training`](../../tree/feature/training) 브랜치를 참고하세요.
 
 ## Branches
 
 | Branch | 설명 |
 |--------|------|
-| `main` | 데이터 취득 — VR 텔레옵, 시뮬 녹화, 실제 로봇 레코딩 |
-| `feature/training` | 학습 — openpi Pi05 LoRA 학습 설정, 데이터셋 병합, 정규화 통계 |
-| `feature/inference` | 추론 — MuJoCo 시뮬 환경에서 학습된 모델 추론 (joint-space) |
+| [`main`](../../tree/main) | 데이터 취득 — VR 텔레옵, 시뮬 녹화, 실제 로봇 레코딩 |
+| [`feature/training`](../../tree/feature/training) | 학습 — openpi Pi05 LoRA 학습 설정, 데이터셋 병합, 정규화 통계 |
+| **`feature/inference`** | **추론 — MuJoCo 시뮬 환경에서 학습된 모델 추론 (joint-space)** |
 
-## Structure (main)
+## Structure
 
 ```
-├── record_rby1_standalone.py   # 실제 로봇 LeRobot 데이터 레코더 (마스터암 텔레옵)
-├── robot.xml                   # VLA 추론용 로봇 MuJoCo 모델 (카메라 수정 포함)
-├── integration/                # VR ↔ MuJoCo 시뮬 브릿지
-│   ├── sim_vr_teleop.py        # VR 컨트롤러 → Jacobian IK → ROS2 퍼블리시
-│   ├── sim_recorder.py         # 시뮬 데이터 LeRobot v3 형식 녹화
-│   └── config.py               # 설정 파일
-└── mujoco_sim/                 # MuJoCo 시뮬레이션 (rby1-mujoco-ros2 수정본)
-    ├── run_simul.sh            # 시뮬 시작 스크립트
-    ├── scripts/
-    │   └── sim_launch.py       # MuJoCo 시뮬 + ROS2 (중력보상 임피던스 제어)
-    └── models/mujoco/          # MuJoCo XML + 메시 에셋
-        ├── home_rby1.xml       # 메인 씬 (홈 환경)
-        ├── model_act.xml       # 액추에이터 정의 (motor 임피던스)
-        ├── rby1_v1.1_sensors.xml  # 로봇 모델 + 센서 + 카메라
-        └── obj_assets/         # YCB 물체 + 가구 메시
+mujoco_sim/
+├── scripts/
+│   ├── sim_launch.py           # MuJoCo 시뮬 + ROS2 (기존)
+│   └── infer_joint.py          # Joint-space 추론 클라이언트
+└── models/mujoco/
+    ├── drawer_test.xml         # 서랍 열기 태스크 씬
+    ├── home_rby1.xml           # 홈 환경 씬 (기존)
+    └── ...
 ```
 
-## Key Features
+## infer_joint.py
 
-### MuJoCo Simulation
-- **중력보상 임피던스 제어**: 실제 로봇 firmware와 동일한 `τ = gravity_comp + kp*(target-q) - kv*qdot`
-- **물리 현실성**: Newton solver, elliptic cone, noslip, YCB collision meshes
-- **카메라 3대**: head_cam, right_hand_cam, left_hand_cam (실제 RealSense 배치 매칭)
+openpi 정책 서버에 HTTP로 관측(이미지+관절)을 보내고 반환된 action으로 MuJoCo 시뮬을 제어.
 
-### VR Teleoperation
-- Meta Quest VR 컨트롤러 → Jacobian IK → 시뮬 로봇 제어
-- 1:1 스케일 매핑, 그리퍼 트리거 제어
-- ROS2 기반 통신
+### 주요 기능
+- **Joint-space 임피던스 제어**: `τ = kp*(target-q) - kv*qdot` (IMP_KP=50, IMP_KV=10)
+- **Multi-episode 평가**: `--episodes N` 으로 연속 N회 실행
+- **환경 랜덤화**: `--randomize` 로 씬 내 물체 위치 랜덤
+- **Action stride**: `--stride K` 로 K번째 action만 적용 (중간 건너뛰기)
+- **성공 판정**: `SUCCESS_THRESHOLD` 기반 자동 감지 + 조기 종료
+- **비디오 저장**: `--video output.mp4`
 
-### Data Collection
-- **실제 로봇**: `record_rby1_standalone.py` (마스터암 텔레옵, RealSense 카메라)
-- **시뮬레이션**: `sim_recorder.py` (MuJoCo 렌더링 카메라)
-- LeRobot v3 형식 (parquet + video)
+### 주요 파라미터
+
+| 인자 | 기본값 | 설명 |
+|------|--------|------|
+| `--scene` | (필수) | MuJoCo XML 씬 경로 |
+| `--host` | localhost | 정책 서버 호스트 |
+| `--port` | 8000 | 정책 서버 포트 |
+| `--prompt` | (필수) | 태스크 프롬프트 |
+| `--max_steps` | 300 | 에피소드 최대 스텝 수 |
+| `--stride` | 2 | Action chunk에서 stride번째 action 적용 |
+| `--episodes` | 1 | 연속 실행 에피소드 수 |
+| `--randomize` | false | 환경 랜덤화 활성화 |
+| `--video` | None | 비디오 저장 경로 (.mp4) |
 
 ## Quick Start
 
-### MuJoCo Simulation + VR
 ```bash
-# 시뮬 시작
-cd mujoco_sim
-bash run_simul.sh --teleop vr --envs home
+# 1. 정책 서버 시작 (별도 터미널)
+cd openpi
+python scripts/serve_policy.py --port 8000 \
+    policy:checkpoint \
+    --policy.config pi05_rby1_action_lora_merged \
+    --policy.dir "/path/to/checkpoints/19999"
 
-# VR 텔레옵 (별도 터미널)
-cd integration
-python sim_vr_teleop.py
-
-# 데이터 녹화 (별도 터미널)
-cd integration
-python sim_recorder.py --task "pick up the apple"
+# 2. 추론 실행
+cd mujoco_sim/scripts
+python infer_joint.py \
+    --scene ../models/mujoco/drawer_test.xml \
+    --host localhost --port 8000 \
+    --prompt "Open the middle drawer of the cabinet" \
+    --max_steps 300 --stride 3 \
+    --episodes 5 --randomize \
+    --video eval_result.mp4
 ```
 
-### Real Robot Recording
-```bash
-python record_rby1_standalone.py \
-    --address 192.168.30.1:50051 \
-    --teleop \
-    --mode impedance \
-    --episodes 10 \
-    --task "pick up the red block"
+### 출력 예시
+
 ```
+=== Episode 1/5 ===
+Cabinet Y = +0.090
+Step 192: middle_level = -0.11 → SUCCESS (threshold: -0.10)
+
+=== Results ===
+Episode 1: SUCCESS (192 steps)
+Episode 2: FAIL (300 steps)
+Episode 3: SUCCESS (225 steps)
+Success rate: 2/5 (40.0%)
+```
+
+## 그리퍼 변환
+
+- 모델 출력 [0,1] (0=open, 1=close) → MuJoCo 토크
+  - Right: `torque = 50 - 150 * close_value`
+  - Left: `torque = -50 + 150 * close_value`
+- 그리퍼 상태: MuJoCo `ctrl` 값 → [0,1] (반대 방향 변환)
 
 ## Dependencies
 - MuJoCo 3.5.0
-- ROS2 Humble
+- openpi (Pi05 정책 서버)
 - Python 3.10
-- rby1-sdk
-- lerobot
-
-## Data Format
-
-LeRobot v3 형식 (parquet + MP4 video):
-- **State/Action**: 16-dim `[right_arm(7) + right_grip(1) + left_arm(7) + left_grip(1)]`
-- **카메라**: `cam_high` (head), `cam_left_wrist`, `cam_right_wrist` — 640×480 → 224×224 center crop
-- **그리퍼**: [0, 1] 정규화 (0=open, 1=close)
-
-> ⚠ **그리퍼 토크 변환**: sim_recorder.py는 MuJoCo 그리퍼 토크를 [0,1]로 변환합니다.
-> `R_close = (50 - R_torque) / 150`, `L_close = (L_torque + 50) / 150`
