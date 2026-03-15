@@ -2,6 +2,9 @@
 
 학습된 Pi05 LoRA 모델을 MuJoCo 시뮬레이션 환경에서 추론 테스트.
 
+### Drawer Pull — Success Episode (stride=3, 20K checkpoint)
+![Inference Success](../assets/images/inference_drawer_success.png)
+
 ## 구조
 
 ```
