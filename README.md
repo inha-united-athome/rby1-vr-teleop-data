@@ -2,7 +2,15 @@
 
 RBY1 로봇의 VR 텔레오퍼레이션 + MuJoCo 시뮬레이션 + LeRobot 형식 데이터 수집 통합 패키지.
 
-## Structure
+## Branches
+
+| Branch | 설명 |
+|--------|------|
+| `main` | 데이터 취득 — VR 텔레옵, 시뮬 녹화, 실제 로봇 레코딩 |
+| `feature/training` | 학습 — openpi Pi05 LoRA 학습 설정, 데이터셋 병합, 정규화 통계 |
+| `feature/inference` | 추론 — MuJoCo 시뮬 환경에서 학습된 모델 추론 (joint-space) |
+
+## Structure (main)
 
 ```
 ├── record_rby1_standalone.py   # 실제 로봇 LeRobot 데이터 레코더 (마스터암 텔레옵)
@@ -72,3 +80,13 @@ python record_rby1_standalone.py \
 - Python 3.10
 - rby1-sdk
 - lerobot
+
+## Data Format
+
+LeRobot v3 형식 (parquet + MP4 video):
+- **State/Action**: 16-dim `[right_arm(7) + right_grip(1) + left_arm(7) + left_grip(1)]`
+- **카메라**: `cam_high` (head), `cam_left_wrist`, `cam_right_wrist` — 640×480 → 224×224 center crop
+- **그리퍼**: [0, 1] 정규화 (0=open, 1=close)
+
+> ⚠ **그리퍼 토크 변환**: sim_recorder.py는 MuJoCo 그리퍼 토크를 [0,1]로 변환합니다.
+> `R_close = (50 - R_torque) / 150`, `L_close = (L_torque + 50) / 150`
