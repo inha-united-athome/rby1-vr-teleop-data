@@ -10,12 +10,16 @@ Inference testing of trained Pi05 LoRA models in MuJoCo simulation environment.
 ## Structure
 
 ```
+inference/
+├── infer_door.py               # Door-opening inference client (WebSocket)
+├── run_eval_door.py            # Grid evaluation (NxN video, color-coded borders)
+└── run_eval_door.sh            # Automated eval pipeline (server start → eval → cleanup)
 mujoco_sim/
 ├── scripts/
 │   ├── sim_launch.py           # MuJoCo sim + ROS2 (existing)
-│   └── infer_joint.py          # [NEW] Joint-space inference client
+│   └── infer_joint.py          # Drawer joint-space inference client
 └── models/mujoco/
-    ├── drawer_test.xml         # [NEW] Drawer pull task scene
+    ├── drawer_test.xml         # Drawer pull task scene
     ├── home_rby1.xml           # Home environment scene (existing)
     └── ...
 ```
@@ -92,6 +96,47 @@ MuJoCo scene for the drawer pull task:
 - `cabinet_root` body (pos="0.65 0.30 0.75")
 - `middle_level`: slide joint (range=[-0.16, 0.01], Y-axis)
 - `middle_handle` site (pos="0 -0.10 0.110") ← handle for the robot to grasp
+
+## infer_door.py
+
+Door-opening inference client using WebSocket connection to the policy server.
+
+### Key Features
+- **WebSocket client**: Uses `websocket_client_policy` for real-time streaming
+- **Axis-based grasp check**: Success = door hinge angle > threshold AND grasp detected
+- **Domain randomization**: Random door position/orientation per episode
+- **FFmpeg video writer**: Direct video encoding during inference
+
+### Usage
+```bash
+python inference/infer_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --host localhost --port 8000 \
+    --prompt "Open the door" \
+    --episodes 5 --randomize --video door_eval.mp4
+```
+
+## run_eval_door.py / run_eval_door.sh
+
+Automated grid evaluation pipeline for door-opening task.
+
+### Key Features
+- **Grid video**: Creates NxN composite video with green (success) / red (fail) borders
+- **`--hinge both-split` mode**: Evaluates both left-hinge and right-hinge doors
+- **Automated pipeline** (`run_eval_door.sh`): Auto-detects latest checkpoint step → starts server → runs eval → kills server
+- **`--grid-only` mode**: Regenerate grid from existing episode videos
+
+### Usage
+```bash
+# Full automated evaluation
+./inference/run_eval_door.sh /path/to/checkpoints
+
+# Grid evaluation only (manual)
+python inference/run_eval_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --episodes 8 --hinge both-split \
+    --out-dir eval_results/
+```
 
 ## Notes
 

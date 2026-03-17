@@ -16,14 +16,19 @@
 | [`main`](../../tree/main) | 데이터 취득 — VR 텔레옵, 시뮬 녹화, 실제 로봇 레코딩 |
 | [`feature/training`](../../tree/feature/training) | 학습 — openpi Pi05 LoRA 학습 설정, 데이터셋 병합, 정규화 통계 |
 | **`feature/inference`** | **추론 — MuJoCo 시뮬 환경에서 학습된 모델 추론 (joint-space)** |
+| [`feature/dataset`](../../tree/feature/dataset) | 데이터셋 — LeRobot v3 형식 원본 + 미러 증강 데이터 (git-lfs) |
 
 ## Structure
 
 ```
+inference/
+├── infer_door.py               # 문 열기 추론 클라이언트 (WebSocket)
+├── run_eval_door.py            # 그리드 평가 (NxN 비디오, 색상 테두리)
+└── run_eval_door.sh            # 자동화 평가 파이프라인 (서버 시작 → 평가 → 정리)
 mujoco_sim/
 ├── scripts/
 │   ├── sim_launch.py           # MuJoCo 시뮬 + ROS2 (기존)
-│   └── infer_joint.py          # Joint-space 추론 클라이언트
+│   └── infer_joint.py          # 서랍 열기 joint-space 추론 클라이언트
 └── models/mujoco/
     ├── drawer_test.xml         # 서랍 열기 태스크 씬
     ├── home_rby1.xml           # 홈 환경 씬 (기존)
@@ -97,6 +102,47 @@ Success rate: 2/5 (40.0%)
   - Right: `torque = 50 - 150 * close_value`
   - Left: `torque = -50 + 150 * close_value`
 - 그리퍼 상태: MuJoCo `ctrl` 값 → [0,1] (반대 방향 변환)
+
+## infer_door.py
+
+WebSocket 연결을 통한 문 열기 추론 클라이언트.
+
+### 주요 기능
+- **WebSocket 클라이언트**: `websocket_client_policy`를 사용한 실시간 스트리밍
+- **축 기반 그립 검사**: 성공 = 문 힌지 각도 > 임계값 AND 그립 감지
+- **도메인 랜덤화**: 에피소드마다 문 위치/방향 랜덤
+- **FFmpeg 비디오**: 추론 중 직접 비디오 인코딩
+
+### 사용법
+```bash
+python inference/infer_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --host localhost --port 8000 \
+    --prompt "Open the door" \
+    --episodes 5 --randomize --video door_eval.mp4
+```
+
+## run_eval_door.py / run_eval_door.sh
+
+문 열기 태스크 자동화 그리드 평가 파이프라인.
+
+### 주요 기능
+- **그리드 비디오**: NxN 합성 비디오, 녹색(성공)/빨간색(실패) 테두리
+- **`--hinge both-split` 모드**: 좌/우 힌지 문 모두 평가
+- **자동화 파이프라인** (`run_eval_door.sh`): 최신 체크포인트 자동 감지 → 서버 시작 → 평가 → 서버 종료
+- **`--grid-only` 모드**: 기존 에피소드 비디오로 그리드만 재생성
+
+### 사용법
+```bash
+# 전체 자동 평가
+./inference/run_eval_door.sh /path/to/checkpoints
+
+# 그리드 평가만 (수동)
+python inference/run_eval_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --episodes 8 --hinge both-split \
+    --out-dir eval_results/
+```
 
 ## Dependencies
 - MuJoCo 3.5.0

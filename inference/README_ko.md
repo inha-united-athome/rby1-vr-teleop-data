@@ -10,12 +10,16 @@
 ## 구조
 
 ```
+inference/
+├── infer_door.py               # 문 열기 추론 클라이언트 (WebSocket)
+├── run_eval_door.py            # 그리드 평가 (NxN 비디오, 색상 테두리)
+└── run_eval_door.sh            # 자동화 평가 파이프라인 (서버 시작 → 평가 → 정리)
 mujoco_sim/
 ├── scripts/
 │   ├── sim_launch.py           # MuJoCo 시뮬 + ROS2 (기존)
-│   └── infer_joint.py          # [NEW] Joint-space 추론 클라이언트
+│   └── infer_joint.py          # 서랍 열기 joint-space 추론 클라이언트
 └── models/mujoco/
-    ├── drawer_test.xml         # [NEW] 서랍 열기 태스크 씬
+    ├── drawer_test.xml         # 서랍 열기 태스크 씨
     ├── home_rby1.xml           # 홈 환경 씬 (기존)
     └── ...
 ```
@@ -92,7 +96,46 @@ Success rate: 2/5 (40.0%)
 - `cabinet_root` body (pos="0.65 0.30 0.75")
 - `middle_level`: slide joint (range=[-0.16, 0.01], Y축)
 - `middle_handle` site (pos="0 -0.10 0.110")  ← 로봇이 잡을 핸들
+## infer_door.py
 
+WebSocket 연결을 통한 문 열기 추론 클라이언트.
+
+### 주요 기능
+- **WebSocket 클라이언트**: `websocket_client_policy`를 사용한 실시간 스트리밍
+- **축 기반 그립 검사**: 성공 = 문 힌지 각도 > 임계값 AND 그립 감지
+- **도메인 랜덤화**: 에피소드마다 문 위치/방향 랜덤
+- **FFmpeg 비디오**: 추론 중 직접 비디오 인코딩
+
+### 사용법
+```bash
+python inference/infer_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --host localhost --port 8000 \
+    --prompt "Open the door" \
+    --episodes 5 --randomize --video door_eval.mp4
+```
+
+## run_eval_door.py / run_eval_door.sh
+
+문 열기 태스크 자동화 그리드 평가 파이프라인.
+
+### 주요 기능
+- **그리드 비디오**: NxN 합성 비디오, 녹색(성공)/빨간색(실패) 테두리
+- **`--hinge both-split` 모드**: 좌/우 힌지 문 모두 평가
+- **자동화 파이프라인** (`run_eval_door.sh`): 최신 체크포인트 자동 감지 → 서버 시작 → 평가 → 서버 종료
+- **`--grid-only` 모드**: 기존 에피소드 비디오로 그리드만 재생성
+
+### 사용법
+```bash
+# 전체 자동 평가
+./inference/run_eval_door.sh /path/to/checkpoints
+
+# 그리드 평가만 (수동)
+python inference/run_eval_door.py \
+    --scene mujoco_sim/models/mujoco/door_scene.xml \
+    --episodes 8 --hinge both-split \
+    --out-dir eval_results/
+```
 ## 참고
 
 - 그리퍼 액션 변환: 모델 출력 [0,1] (0=open, 1=close) → MuJoCo 토크
