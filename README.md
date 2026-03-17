@@ -17,6 +17,7 @@ An integrated package for VR teleoperation + MuJoCo simulation + LeRobot-format 
 | `main` | Data collection — VR teleop, sim recording, real robot recording |
 | `feature/training` | Training — openpi Pi05 LoRA fine-tuning config, dataset merging, normalization stats |
 | `feature/inference` | Inference — Trained model inference in MuJoCo sim environment (joint-space) |
+| `feature/dataset` | Datasets — LeRobot v3 original + mirror-augmented data (git-lfs) |
 
 ## Structure (main)
 

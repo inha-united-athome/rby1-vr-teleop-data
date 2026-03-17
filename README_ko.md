@@ -17,6 +17,7 @@ RBY1 로봇의 VR 텔레오퍼레이션 + MuJoCo 시뮬레이션 + LeRobot 형�
 | `main` | 데이터 취득 — VR 텔레옵, 시뮬 녹화, 실제 로봇 레코딩 |
 | `feature/training` | 학습 — openpi Pi05 LoRA 학습 설정, 데이터셋 병합, 정규화 통계 |
 | `feature/inference` | 추론 — MuJoCo 시뮬 환경에서 학습된 모델 추론 (joint-space) |
+| `feature/dataset` | 데이터셋 — LeRobot v3 형식 원본 + 미러 증강 데이터 (git-lfs) |
 
 ## Structure (main)
 
