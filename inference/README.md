@@ -1,60 +1,62 @@
+English | [한국어](README_ko.md)
+
 # Inference — MuJoCo Simulation
 
-학습된 Pi05 LoRA 모델을 MuJoCo 시뮬레이션 환경에서 추론 테스트.
+Inference testing of trained Pi05 LoRA models in MuJoCo simulation environment.
 
 ### Drawer Pull — Success Episode (stride=3, 20K checkpoint)
 ![Inference Success](../assets/images/inference_drawer_success.png)
 
-## 구조
+## Structure
 
 ```
 mujoco_sim/
 ├── scripts/
-│   ├── sim_launch.py           # MuJoCo 시뮬 + ROS2 (기존)
-│   └── infer_joint.py          # [NEW] Joint-space 추론 클라이언트
+│   ├── sim_launch.py           # MuJoCo sim + ROS2 (existing)
+│   └── infer_joint.py          # [NEW] Joint-space inference client
 └── models/mujoco/
-    ├── drawer_test.xml         # [NEW] 서랍 열기 태스크 씬
-    ├── home_rby1.xml           # 홈 환경 씬 (기존)
+    ├── drawer_test.xml         # [NEW] Drawer pull task scene
+    ├── home_rby1.xml           # Home environment scene (existing)
     └── ...
 ```
 
 ## infer_joint.py
 
-openpi 정책 서버에 HTTP로 관측(이미지+관절)을 보내고 반환된 action으로 MuJoCo 시뮬을 제어.
+Sends observations (images + joint states) to the openpi policy server via HTTP and controls the MuJoCo sim with the returned actions.
 
-### 주요 기능
-- **Joint-space 임피던스 제어**: `τ = kp*(target-q) - kv*qdot` (IMP_KP=50, IMP_KV=10)
-- **Multi-episode 평가**: `--episodes N` 으로 연속 N회 실행
-- **환경 랜덤화**: `--randomize` 로 씬 내 물체 위치 랜덤
-- **Action stride**: `--stride K` 로 K번째 action만 적용 (중간 건너뛰기)
-- **성공 판정**: `SUCCESS_THRESHOLD` 기반 자동 감지 + 조기 종료
-- **비디오 저장**: `--video output.mp4`
+### Key Features
+- **Joint-space impedance control**: `τ = kp*(target-q) - kv*qdot` (IMP_KP=50, IMP_KV=10)
+- **Multi-episode evaluation**: `--episodes N` for N consecutive runs
+- **Environment randomization**: `--randomize` for randomized object positions
+- **Action stride**: `--stride K` applies every K-th action (skip intermediate)
+- **Success detection**: `SUCCESS_THRESHOLD`-based auto detection + early termination
+- **Video recording**: `--video output.mp4`
 
-### 주요 파라미터
+### Parameters
 
-| 인자 | 기본값 | 설명 |
-|------|--------|------|
-| `--scene` | (필수) | MuJoCo XML 씬 경로 |
-| `--host` | localhost | 정책 서버 호스트 |
-| `--port` | 8000 | 정책 서버 포트 |
-| `--prompt` | (필수) | 태스크 프롬프트 (예: "Open the middle drawer") |
-| `--max_steps` | 300 | 에피소드 최대 스텝 수 |
-| `--stride` | 2 | Action chunk에서 stride번째 action 적용 |
-| `--episodes` | 1 | 연속 실행 에피소드 수 |
-| `--randomize` | false | 환경 랜덤화 활성화 |
-| `--video` | None | 비디오 저장 경로 (.mp4) |
+| Argument | Default | Description |
+|----------|---------|-------------|
+| `--scene` | (required) | MuJoCo XML scene path |
+| `--host` | localhost | Policy server host |
+| `--port` | 8000 | Policy server port |
+| `--prompt` | (required) | Task prompt (e.g., "Open the middle drawer") |
+| `--max_steps` | 300 | Max steps per episode |
+| `--stride` | 2 | Apply every stride-th action from action chunk |
+| `--episodes` | 1 | Number of consecutive episodes |
+| `--randomize` | false | Enable environment randomization |
+| `--video` | None | Video output path (.mp4) |
 
-### 사용 예시
+### Usage Example
 
 ```bash
-# 1. 정책 서버 시작 (별도 터미널)
+# 1. Start policy server (separate terminal)
 cd openpi
 python scripts/serve_policy.py --port 8000 \
     policy:checkpoint \
     --policy.config pi05_rby1_action_lora_merged \
     --policy.dir "/path/to/checkpoints/19999"
 
-# 2. 추론 실행
+# 2. Run inference
 cd mujoco_sim/scripts
 python infer_joint.py \
     --scene ../models/mujoco/drawer_test.xml \
@@ -67,7 +69,7 @@ python infer_joint.py \
     --video eval_result.mp4
 ```
 
-### 출력 예시
+### Example Output
 
 ```
 === Episode 1/5 ===
@@ -86,14 +88,14 @@ Success rate: 2/5 (40.0%)
 
 ## drawer_test.xml
 
-서랍 열기 태스크용 MuJoCo 씬:
+MuJoCo scene for the drawer pull task:
 - `cabinet_root` body (pos="0.65 0.30 0.75")
-- `middle_level`: slide joint (range=[-0.16, 0.01], Y축)
-- `middle_handle` site (pos="0 -0.10 0.110")  ← 로봇이 잡을 핸들
+- `middle_level`: slide joint (range=[-0.16, 0.01], Y-axis)
+- `middle_handle` site (pos="0 -0.10 0.110") ← handle for the robot to grasp
 
-## 참고
+## Notes
 
-- 그리퍼 액션 변환: 모델 출력 [0,1] (0=open, 1=close) → MuJoCo 토크
+- Gripper action conversion: model output [0,1] (0=open, 1=close) → MuJoCo torque
   - Right: `torque = 50 - 150 * close_value`
   - Left: `torque = -50 + 150 * close_value`
-- 그리퍼 상태: MuJoCo `ctrl` 값 → [0,1] (반대 방향 변환)
+- Gripper state: MuJoCo `ctrl` value → [0,1] (reverse conversion)
