@@ -56,6 +56,19 @@ RBY1 로봇의 VR 텔레오퍼레이션 + MuJoCo 시뮬레이션 + LeRobot 형�
 - **시뮬레이션**: `sim_recorder.py` (MuJoCo 렌더링 카메라)
 - LeRobot v3 형식 (parquet + video)
 
+## 설치
+
+```bash
+git clone https://github.com/inha-united-athome/rby1-vr-teleop-data.git
+cd rby1-vr-teleop-data
+
+# rclpy · cv_bridge · tf2_ros 는 ROS 2 Humble 에서 제공
+source /opt/ros/humble/setup.bash
+pip install mujoco==3.5.0 rby1-sdk lerobot hydra-core scipy opencv-python pyarrow pynput
+```
+
+VR 텔레옵은 PC 와 같은 네트워크의 Meta Quest 가 필요합니다 (`run_simul.sh --local_ip <PC IP> --quest_ip <Quest IP>`).
+
 ## Quick Start
 
 ### MuJoCo Simulation + VR
@@ -99,3 +112,7 @@ LeRobot v3 형식 (parquet + MP4 video):
 
 > ⚠ **그리퍼 토크 변환**: sim_recorder.py는 MuJoCo 그리퍼 토크를 [0,1]로 변환합니다.
 > `R_close = (50 - R_torque) / 150`, `L_close = (L_torque + 50) / 150`
+
+## 라이선스
+이 저장소의 코드는 [Apache License 2.0](LICENSE) 으로 공개합니다.
+`mujoco_sim/models/` 의 로봇 · 물체 모델은 [rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk) (Apache-2.0), [rby1-mujoco-ros2](https://github.com/inha-united-athome/rby1-mujoco-ros2), [YCB object set](https://www.ycbbenchmarks.com/) 에서 가져왔으며 원래 라이선스를 따릅니다.

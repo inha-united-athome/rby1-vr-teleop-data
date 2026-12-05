@@ -56,6 +56,19 @@ An integrated package for VR teleoperation + MuJoCo simulation + LeRobot-format 
 - **Simulation**: `sim_recorder.py` (MuJoCo rendered cameras)
 - LeRobot v3 format (parquet + video)
 
+## Installation
+
+```bash
+git clone https://github.com/inha-united-athome/rby1-vr-teleop-data.git
+cd rby1-vr-teleop-data
+
+# ROS 2 Humble provides rclpy, cv_bridge and tf2_ros
+source /opt/ros/humble/setup.bash
+pip install mujoco==3.5.0 rby1-sdk lerobot hydra-core scipy opencv-python pyarrow pynput
+```
+
+VR teleoperation needs a Meta Quest on the same network as the PC (`run_simul.sh --local_ip <PC IP> --quest_ip <Quest IP>`).
+
 ## Quick Start
 
 ### MuJoCo Simulation + VR
@@ -99,3 +112,7 @@ LeRobot v3 format (parquet + MP4 video):
 
 > ⚠ **Gripper torque conversion**: sim_recorder.py converts MuJoCo gripper torques to [0,1].
 > `R_close = (50 - R_torque) / 150`, `L_close = (L_torque + 50) / 150`
+
+## License
+Code in this repository is released under the [Apache License 2.0](LICENSE).
+Robot and object models in `mujoco_sim/models/` are adapted from [rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk) (Apache-2.0), [rby1-mujoco-ros2](https://github.com/inha-united-athome/rby1-mujoco-ros2) and the [YCB object set](https://www.ycbbenchmarks.com/), and keep their original licenses.
